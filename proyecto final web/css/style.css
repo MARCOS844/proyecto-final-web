@@ -1,0 +1,67 @@
+/* ====================
+   Estilos base (Móvil)
+   ==================== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header, footer {
+  text-align: center;
+  padding: 15px;
+  background: #f0f0f0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* 1 columna en móvil */
+  gap: 10px;
+  padding: 10px;
+}
+
+figure {
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+  border: 2px solid #333;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px; /* en móvil, solo esquinas */
+}
+
+/* ====================
+   Vista Tableta (>=772px)
+   ==================== */
+@media (min-width: 772px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;  /* 2 columnas */
+  }
+
+  figure img {
+    border-radius: 50%; /* imágenes en círculo */
+  }
+}
+
+/* ====================
+   Vista Pantalla Grande (>=992px)
+   ==================== */
+@media (min-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas en escritorio */
+  }
+
+  figure img {
+    border-radius: 50%; /* siguen siendo círculos */
+  }
+
+  /* cada tercera figura ocupa dos columnas */
+  figure:nth-child(3n) {
+    grid-column: span 2;
+  }
+}
